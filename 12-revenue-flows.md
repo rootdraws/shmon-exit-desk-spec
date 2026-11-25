@@ -1,6 +1,6 @@
 # 12. Revenue flows
 
-What makes money, how much, and where it goes. The admin Safe will be handed over to AlphaGrowth, so its performance
+What makes money, how much, and where it goes. The admin Safe was handed over to AlphaGrowth on 2026-11-25, so its performance
 fees and the Euler interest fee count as AlphaGrowth's below.[^fees]
 
 ## What TVL means here

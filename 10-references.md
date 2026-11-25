@@ -57,7 +57,8 @@ on 2026-11-20.
 | Hedge Safe (HyperEVM) | 0x704f20644035b5fA822cC920a25C99F97BF7C6ed | 0x213a4C29c42Bb956c34064750b689baB313561C3 |
 | Guardian | 0x868736358fA307d70b359BcaB2e92e6A7ED0734C | same |
 | Freeze module | 0x6c3A2bE9c75b5ed1b8144EB970Bcd35A52F93D4d | same |
-| custody-admin key (owner of the admin Safe) | 0xb9a86575182c0F0F07e8b7404612c8207c87681B | same |
+| Timelock, owner of the admin Safe (1 day) | 0x9276695295c90b10f2EDA9c08188e43aB7b05Baf | same |
+| AlphaGrowth Safe that queues in the timelock, 3 of 8 | Monad 0x4f894Bfc9481110278C356adE1473eBe2127Fd3C, HyperEVM 0xbc0f1A815242dF0EdcdFf5e08bb5825f6850b31f | same |
 
 **Markets the desk uses** (from [03-exit-desk.md](03-exit-desk.md))
 
@@ -97,8 +98,7 @@ on 2026-11-20.
 | USDT0 vault | [0xD6645190976d456907c9807d08E4E4E220c96a3E](https://monadscan.com/address/0xD6645190976d456907c9807d08E4E4E220c96a3E) |
 | SVR adapters: shMON/USD, WMON/USD, USDC/USD, USDT0/USD, shMON/WMON | 0x2B435c1D99A8D1667838d7d9a9d1636849E3eAB6, 0xe6a6243E10C3D01b723bC806Da0226425dc0fB9d, 0x74594f3CAc8B43DAF148c8ff5323C40440F18284, 0xBD48e8B62d39C2d3337A342Fd70Ef8ACD173519F, 0x0A75454cD9c15068C4bdB57ec0436D10B0906c6C |
 | Rate curves: USDC/USDT0, WMON | 0xe743F06a8A2Dcc9565926a9b11513e957e1897c6, 0xa359026aae6c26Ba90B3D3AB78Fc483Da09DBa8a |
-| Governor (deployer) | 0x501107fe590c8F9b81c00b81867fD19e0d9c0253 |
-| AlphaGrowth Euler Safe (fee receiver, governor after handover) | 0x4f894Bfc9481110278C356adE1473eBe2127Fd3C |
+| Governor and fee receiver: AlphaGrowth Euler Safe | 0x4f894Bfc9481110278C356adE1473eBe2127Fd3C |
 | Ethereum Vault Connector | [0x7a9324E8f270413fa2E458f5831226d99C7477CD](https://monadscan.com/address/0x7a9324E8f270413fa2E458f5831226d99C7477CD) |
 
 **EulerSwap on Monad**, from the deploy scripts' `eulerswap-mm-monad/deployed-143.env`: factory

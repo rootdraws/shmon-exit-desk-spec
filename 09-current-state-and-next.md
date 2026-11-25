@@ -53,4 +53,4 @@ pool holds up to 6.5M. To match it, at $0.0146 per MON:
   its ushMON and anyone can liquidate it. The liquidator's ushMON pays out only when the unstake finishes, a day later.
   At a 5% drop, lenders start to lose money: 0.9% of the loan in the fork test. See [11-ltv-study.md](11-ltv-study.md).
 - **One RPC.** The bots and the oracle read Monad through one Alchemy key, with no backup.
-- **Governance.** The deployer key governs the Euler cluster, not a Safe. `deploy.sh handover` exists for the move.
+- **Governance.** AlphaGrowth's Safes, 3 of 8, govern the admin Safe through a 1-day timelock, and the Euler cluster directly.
