@@ -35,7 +35,7 @@
 
       <rect x="310" y="44" width="200" height="88" rx="3" fill="#ffffff" stroke="#17201f"/>
       <text x="326" y="66" font-weight="600">dev deployer key</text>
-      <text x="326" y="84" fill="#5f6b69">It sits on Root's Mac.</text>
+      <text x="326" y="84" fill="#5f6b69">It deployed the Euler cluster.</text>
       <text x="326" y="102" font-family="IBM Plex Mono, Menlo, monospace" font-size="11">0x5011…0253</text>
       <text x="326" y="120" fill="#5f6b69">It lends the cluster WMON.</text>
 
