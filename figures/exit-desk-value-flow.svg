@@ -68,8 +68,8 @@ text{fill:currentColor;font-size:15px}
       <!-- WMON vault -->
       <rect class="box-wait" x="600" y="410" width="220" height="90" rx="5"/>
       <text x="710" y="442" text-anchor="middle" class="t-title">wMON Vault</text>
-      <text x="710" y="465" text-anchor="middle" class="t-sub">lends WMON against ushMON</text>
-      <text x="710" y="485" text-anchor="middle" class="t-sub">97% allowed, 92% used</text>
+      <text x="710" y="465" text-anchor="middle" class="t-sub">It lends up to 93% of ushMON.</text>
+      <text x="710" y="485" text-anchor="middle" class="t-sub">The desk uses about 92%.</text>
 
       <!-- desk -> ushMON: park -->
       <line class="edge" x1="470" y1="285" x2="596" y2="205" marker-end="url(#a)"/>

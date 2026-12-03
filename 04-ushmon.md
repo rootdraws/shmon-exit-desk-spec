@@ -84,8 +84,26 @@ The fork test that runs both live desks through the vault is in [08-testing.md](
 Two Euler governor calls approve the vault on the cluster. The router prices ushMON as shMON, and the WMON vault lends 93%
 against it with a 95% liquidation line.[^deploy]
 
+## ushMON v5, waiting on the signers
+
+Euler asked for ushMON to become a plain token held inside a standard Euler vault, called the wrapper. ushMON v5 does
+that, and it was deployed on 2026-11-27. Two Safe files move the desks onto it, and both wait on the AlphaGrowth
+signers.[^v5]
+
+`ushmon5-1-approve-and-move.json` has seven calls:
+* The first 3 calls take effect at once. They price the new ushMON and its wrapper on the cluster's router. They let the
+  WMON vault lend 93% against the wrapper, as it lends against ushMON today.
+* The last 4 calls go through the 1-day timelock. They upgrade each exit desk, move its Euler account onto the new
+  ushMON and its wrapper, and open its EulerSwap pool.
+* A desk's move runs only once that desk owes no WMON.
+
+`ushmon5-2-retire-old.json` then stops the WMON vault lending against the old ushMON at
+`0xa753E24B0986567EDAd75f784664Ec11336f8C5e`. It is signed after both desks have moved. The order of all the files
+waiting on the signers is in [02-operations.md](02-operations.md#changes-waiting-on-the-signers).
+
 [^source]: [`sources/ag-euler/.../UnstakingShMonVault.sol`](sources/ag-euler/contracts/eulerswap-mm-monad/src/exitmm/UnstakingShMonVault.sol), copied from `ag-euler/contracts/eulerswap-mm-monad/src/exitmm/`; the live code matches that build byte for byte apart from constructor values and metadata. Private repo [rootdraws/ushMON](https://github.com/rootdraws/ushMON) at `b3ba1bf`. Operators read on chain with `operators()`, and the WMON vault's lines with `LTVFull`, 2026-11-20.
 [^audit]: `evidence/audit-2026-11-15.md`: no high, one medium, three low, four informational.
 [^issues]: Issues 1 to 3 filed by FSoaresDev and issues 4 to 11 by ardey26, on 2026-11-16 (`evidence/issues/issue-1.md` to `issue-11.md`). Donation cases: `evidence/donation-tests.txt`, `evidence/UnstakingShMonVault.donation.t.sol`.
 [^tests]: Four suites, output in `evidence/forge-test-v4-all.txt`: unit, two-desk and v4 cases, the donation tests (a 60-case grid and fuzz runs of 64 and 65), and two fork tests against live shMonad.
 [^deploy]: `ag-euler/contracts/shmon-cluster-monad/deploy.sh`: `govSetResolvedVault` and `setLTV`.
+[^v5]: `alphastructures/custody/safe-payloads/ushmon5-1-approve-and-move.json` and `ushmon5-2-retire-old.json`, and `relaunch.md` items 3 and 4; the desk's 1.11.0 in the working tree's `contracts/adapters/venue/ShMonadExitAdapter.sol`.

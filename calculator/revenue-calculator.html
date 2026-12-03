@@ -76,7 +76,7 @@
         <label for="vsh">Bought by Delta One's pool, %<input id="vsh" type="number" min="0" max="100" step="5" value="50"></label>
         <label for="sup">WMON lending, MON<input id="sup" type="number" min="0" step="10000" value="170000"></label>
         <label for="hold">Unstake time, hours<input id="hold" type="number" min="1" step="1" value="20"></label>
-        <label for="px">MON price, $<input id="px" type="number" min="0" step="0.0001" value="0.0146"></label>
+        <label for="px">MON price, $<input id="px" type="number" min="0" step="0.0001" value="0.0089"></label>
       </fieldset>
       <fieldset>
         <legend>Fees on chain</legend>
@@ -135,7 +135,7 @@
     const tvl = [val('tvl1', 0), val('tvl0', 0)];
     const carry = [val('carry1', 0) / 100, val('carry0', 0) / 100], wd = val('wd', 0) / 100, ltv = Math.min(val('ltv', 43), 90) / 100;
     const esh = val('esh', 50) / 100, erate = val('erate', 8.5) / 100;
-    const px = val('px', 0.0146), volMon = val('vol', 0), vsh = val('vsh', 50) / 100;
+    const px = val('px', 0.0089), volMon = val('vol', 0), vsh = val('vsh', 50) / 100;
     const sup = val('sup', 0), hold = Math.max(val('hold', 20), 1);
     const perf = val('perf', 10) / 100, exitF = val('exit', 0.3) / 100, disc = val('disc', 0.3) / 100, efee = val('efee', 10) / 100;
 
@@ -155,7 +155,9 @@
     const soldPer = [1, 0].map(d => { const C = (1 + mu * d) / (1 - ltv + mu); return Math.max(ltv * C - mu * (C - d), 0); });
     const routeUsd = tvl.map((t, i) => t * wd * 12 * soldPer[i] * Math.max(inst - rcost, 0));
     const exitUsd = tvl.map(t => t * wd * 12 * exitF);
-    const eulerLoan = (tvl[0] + tvl[1]) * ltv / (1 - ltv) * esh;
+    // the loan per $1 of deposits is the book's own: LTV x shMON held, with shMON held = (1 + margin x delta) / (1 - LTV + margin)
+    const loanPer = [1, 0].map(d => ltv * (1 + mu * d) / (1 - ltv + mu));
+    const eulerLoan = (tvl[0] * loanPer[0] + tvl[1] * loanPer[1]) * esh;
     const usdcInterestUsd = eulerLoan * erate;
 
     const gain = [0, 1].map(i => carryUsd[i] + exitUsd[i] + poolNet[i] + routeUsd[i]);

@@ -13,6 +13,26 @@ without waiting a day for the unstake.[^contract]
 5. A day later the unstake returns WMON. The desk repays the WMON loan in one Euler batch, then restakes any leftover
    WMON as shMON and sends it home.
 
+## The order a leaver's shMON leaves in
+
+The bot frees a leaver's shMON through these routes, in this order. The team set the order on 2026-11-19 and confirmed
+it on 2026-12-02.[^ladder]
+1. **Curve,** while the sale pays within 0.15% of shMonad's rate.
+2. **Borrowing WMON** against ushMON, whenever the Euler WMON vault has any WMON to lend.
+3. **shMonad's instant redemption, then Curve,** each while the sale costs at most 0.8% under shMonad's rate.
+4. **The one-day unstake,** with the digester's resting orders.
+
+What each route cost on 2026-12-02:
+* Curve cost 2.4 bps, or 0.024%, up to $1,000. It cost 4.7 bps at $5,000 and 7.4 bps at $10,000.
+* Curve cannot take a sale much above $40,000, because the pool holds only about $43,600 of WMON.
+* The instant redemption cost about 30 bps, or 0.3%, up to $25,000.
+
+On 2026-12-03 the WMON vault held about 0.08 WMON of cash. The Delta One desk has borrowed nearly all of it, so the
+second route has no room today.
+
+When the vaults' upgrade lands, this order frees shMON one $5,000 piece at a time. How a piece is paid is in
+[02-operations.md](02-operations.md#paying-a-leaver-in-pieces).
+
 ## The digester
 
 The desk rests five sell orders at +1 to +5 ticks and five buy orders at −2 to −6 ticks. An order the market leaves 20
@@ -48,8 +68,8 @@ it.[^digester]
 
 ![Exit desk liquidity map, from the production configs, the code and the chain, 2026-11-19](figures/exit-desk-liquidity-map.svg)
 
-Leavers' shMON sells on Curve first, and the rest goes the borrow route. The desk sells WMON for USDC at the market's own
-pace. Both vaults share every venue.
+Leavers' shMON leaves in the order set out [above](#the-order-a-leavers-shmon-leaves-in). The desk sells WMON for USDC at
+the market's own pace. Both vaults share every venue.
 
 | Venue | Address or pool id | Pair, fee | What the desk does there |
 |---|---|---|---|
@@ -57,8 +77,8 @@ pace. Both vaults share every venue.
 | EulerSwap pool, Delta One | `0x56aEAB6F7a33573CdEF9B59a8d330F0e1b2128A8` | shMON / WMON | The Delta One desk's pool. It buys anyone's shMON at shMonad's rate less 0.30% and pays in WMON. |
 | EulerSwap pool, Delta Neutral | `0x19241Ff986e1dFE848A8C2a8AC2C21C0E7cFe8a8` | shMON / WMON | The Delta Neutral desk's pool. It works the same way. |
 | Digester | `0x3957bb3c02c319231713c06853de9bfc8e7d1aaa276873cd65fc028efc0b1314` | WMON / USDC, 0.01% | The desk's own pool. Its buy and sell orders rest here. The desk also fills other traders' stray orders here. |
-| Exit bid pool, USDC | `0xEA93Cb7Af4bcdAfF8312BEe55dF369970070C4a9` | shMON / USDC, 0.01% | Holds standing bids for shMON. The desk would sell shMON into them, this pool first. It holds no bids today. |
-| Exit bid pool, WMON | `0xB03b966811eBd2E481a77d2ce118f8fA2c5fD716` | shMON / WMON, 0.01% | Holds standing bids for shMON. The desk would sell shMON into them after the USDC pool. It holds no bids today. |
+| Exit bid pool, USDC | `0xEA93Cb7Af4bcdAfF8312BEe55dF369970070C4a9` | shMON / USDC, 0.01% | Holds standing bids for shMON. The desk would sell shMON into them, this pool first. It held no bids on 2026-11-20. |
+| Exit bid pool, WMON | `0xB03b966811eBd2E481a77d2ce118f8fA2c5fD716` | shMON / WMON, 0.01% | Holds standing bids for shMON. The desk would sell shMON into them after the USDC pool. It held no bids on 2026-11-20. |
 | Uniswap v4 MON/USDC 0.05% | `0x18a9fc874581f3ba12b7898f80a683c66fd5877fd74b26a85ba9a3a79c549954` | MON / USDC, 0.05% | The digester's orders are priced off this pool. The keeper fills against it. In the emergency sale the desk sells borrowed WMON here. Its trades count toward the desk's selling pace. |
 | Uniswap v4 MON/USDC 0.001% | `0x77169f9b5da147c4952896072951e84e4f4aad7b4d68ebe626ba358ed4e9c1e6` | MON / USDC, 0.001% | Its trades count toward the desk's selling pace. |
 | Uniswap v3 | `0x659bD0BC4167BA25c62E05656F78043E7eD4a9da` | WMON / USDC, 0.3% | The keeper fills against it. In the emergency sale the vault sells borrowed WMON here when it pays more than the v4 pool. Its trades count toward the desk's selling pace. |
@@ -108,7 +128,8 @@ The bot takes one desk step per tick, the first that has work. It leaves anythin
 | 10 | shMON on the desk and a bid standing | Sell into the exit bid pools, USDC first. |
 | 11 | Over $10 of shMON left | Start the unstake. |
 
-[^contract]: `alphastructures/contracts/adapters/venue/ShMonadExitAdapter.sol`, a UUPS proxy per vault, `VERSION = 1_10_00` (line 307); `VERSION()` reads 11000 on both live desks, 2026-11-20.
+[^contract]: `alphastructures/contracts/adapters/venue/ShMonadExitAdapter.sol`, a UUPS proxy per vault, `VERSION = 1_10_00` (line 307); `VERSION()` reads 11000 on both live desks, 2026-11-20. The working tree of 2026-12-03 carries 1.11.0 for the move to ushMON v5 ([04-ushmon.md](04-ushmon.md#ushmon-v5-waiting-on-the-signers)).
 [^digester]: `alphastructures/docs/Alpha_Structures_Digester.md:31-57`; the router's owner read on chain 2026-11-20.
 [^lines]: Line numbers in the live 1.10.0 source: `initialize` 449, `moveEulerAccount` 510, `deposit` 582, `requestUnstake` 594, `placeLimitOrder` 1109, `sellShmonV4` 755, `parkShmon` 790, `settleEulerUnstake` 920, `sellMonV4` 826, `fillFromController` 860, `deployMmPool` 952, `leaversWaiting` 979, `whenNotHalted` 552, `whenNotPaused` 557.
 [^steps]: `alphastructures/services/rebalancingBot/src/planner/exitDesk.ts`; `DESK_DUST_USD = 10` at line 24.
+[^ladder]: `alphastructures/services/rebalancingBot/src/planner/exitDesk.ts` (`LEAVER_FALLBACK_MAX_COST_BPS = 80`, `instantChunkLeg`, the Curve slice); the WMON vault's cash read on chain 2026-12-03.

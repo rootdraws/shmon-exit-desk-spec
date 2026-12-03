@@ -42,7 +42,7 @@ On a fork, a seller of 60.48 shMON worth 99.99 MON was quoted 99.69 WMON, 0.30% 
 | Setting | Value | What it does |
 |---|---|---|
 | Tokens | shMON in, WMON out | The pool only buys shMON. |
-| shMON goes to | ushMON `0xa753…8C5e` | Both desks share this vault, each on its own ledger. |
+| shMON goes to | ushMON v4 `0xa753…8C5e` | Both desks share this vault, each on its own ledger. ushMON v5 replaces it once the signers sign (see below). |
 | WMON comes from | the WMON vault `0xE452…0eaf` | The desk's own WMON is used first, then a loan. |
 | Account and pricing | the desk | The desk holds the collateral and the loan, and sets every sale's price. |
 | Base price | shMonad's rate × 1.02 | The fee brings it down to the rate less 0.30%. |
@@ -53,10 +53,12 @@ On a fork, a seller of 60.48 shMON worth 99.99 MON was quoted 99.69 WMON, 0.30% 
 
 The pool pays sellers with borrowed WMON. It keeps buying as long as two things hold:
 
-- **Lenders have WMON to lend.** When all of it is lent out, the pool stops buying.
+- **Lenders have WMON to lend.** When all of it is lent out, the pool stops buying. On 2026-12-03 our WMON vault had
+  almost nothing left to lend, so both pools can buy almost nothing today. See
+  [06-euler-cluster-and-neverland.md](06-euler-cluster-and-neverland.md).
 - **The desk has enough collateral.** Buying 100 shMON adds a loan of 99.7 WMON. The lender lends only 93% against
   collateral, so those 100 shMON back just 93 of it. The desk's own parked shMON backs the rest: about 7.2 shMON for
-  every 100 it buys. Each desk keeps 80 MON of shMON parked for this.
+  every 100 it buys.
 
 To buy $100k of shMON in one unstake cycle:
 
@@ -68,9 +70,8 @@ To buy $100k of shMON in one unstake cycle:
 
 Each need grows in a straight line with the target.
 
-The desk earns the 0.30% discount less a day of interest on the loan and the gas of the park and settle calls. A model
-puts that at 1.8% to 3.4% a year on $100k of capital from outside sellers alone. It rises to 18% to 22% when the
-vault's own exits of $500k a month also pass through. Those are model figures, not measured returns.[^model]
+The desk earns the 0.30% discount less a day of interest on the loan and the gas of the park and settle calls.
+[07-market-data.md](07-market-data.md) models that return.[^model]
 
 ## The keeper's shMON arbitrage
 
@@ -83,9 +84,30 @@ The keeper buys shMON wherever it sells for less than our pools pay, and sells i
 
 ## Replacing a pool
 
-A pool's tokens and vaults cannot change, so a new ushMON needs a new pool. The admin Safe moves the desk's Euler account
-to the new vaults with `moveEulerAccount`, which works only when the desk has no loan and no parked shMON. It then opens
-the new pool with `deployMmPool`.[^retire]
+A pool's tokens and vaults cannot change, so a new ushMON needs a new pool. Three steps replace it:
+
+1. The desk first owes no WMON, and none of its parked shMON is still in the unstake.
+2. `moveEulerAccount` moves the desk's Euler account to the new vaults. The old pool stops trading for the desk, and the
+   parked shMON moves to the new vault.
+3. `deployMmPool` opens the new pool.[^retire]
+
+Each desk answers to the Monad admin Safe `0xC94dd8e928D681bd85BeB94a8729709d189cCF9D`. Since 2026-11-25 that Safe acts
+only through a timelock, the Zodiac Delay `0x9276695295c90b10f2EDA9c08188e43aB7b05Baf`. The AlphaGrowth Safe
+`0x4f894Bfc9481110278C356adE1473eBe2127Fd3C` queues each change with 3 of its 8 signers. The change lands one day later,
+and anyone can then run it.[^gov]
+
+## The move to ushMON v5
+
+ushMON v5 was deployed on 2026-11-27. It is a plain token inside a standard Euler vault. Two Safe files move the desks
+onto it, and both wait on the signers:[^v5]
+
+- **`ushmon5-1-approve-and-move.json`.** Its first 3 calls take effect at once. They price v5 on the cluster's router
+  and let the WMON vault lend 93% against it. Its last 4 calls go through the timelock. They upgrade each desk to
+  version 1.11.0, move its Euler account onto v5 and open its new EulerSwap pool.
+- **`ushmon5-2-retire-old.json`.** It stops the WMON vault lending against ushMON v4. The signers sign it after both
+  desks have moved.
+
+Each desk's move waits until that desk owes no WMON. On 2026-12-03 the Delta One desk owed 933.7 WMON.
 
 ## EulerSwap on Monad
 
@@ -96,12 +118,14 @@ Euler had not deployed EulerSwap on Monad, so the team deployed it.
 | Factory | [0xDD13DCECd0Da21158507385867d24ec56BF80484](https://monadscan.com/address/0xDD13DCECd0Da21158507385867d24ec56BF80484) |
 | Periphery, for swaps and quotes | [0xA4cBd6e277B7a531fF8525877a17bD31Cf28619B](https://monadscan.com/address/0xA4cBd6e277B7a531fF8525877a17bD31Cf28619B) |
 | Pool implementation | 0xdEDc0388113450eb380817a8770c853C660Caf6d |
-| Protocol fee config, run by the AlphaGrowth Safe `0x4f89…7Fd3C` | 0x53fBE13F8852cc9AcB5750375112346EC76532d7 |
+| Protocol fee config, run by the AlphaGrowth Safe `0x4f894Bfc9481110278C356adE1473eBe2127Fd3C` | 0x53fBE13F8852cc9AcB5750375112346EC76532d7 |
 | Management | 0xA25142Fc5d24675C1A72f418a3239782F85E4533 |
 | Uniswap v4 PoolManager | 0x188d586Ddcf52439676Ca21A244753fA19F9Ea8e |
 
 [^source]: [euler-xyz/euler-swap](https://github.com/euler-xyz/euler-swap) at [`a8493f8`](https://github.com/euler-xyz/euler-swap/tree/a8493f89764ce69a05915559d9061781b9a96f24), EulerSwap v2 (BUSL-1.1). The copy under `ag-euler/contracts/eulerswap-mm-monad/src/` matches it byte for byte in all 28 files. Swap order `EulerSwap.sol:122-153`; payout `FundsLib.sol:41-111`; quote limits `QuoteLib.sol:120-195`; fee hook `IEulerSwapHookTarget.sol:11`; v4 hook `UniswapHook.sol:36-54`. Addresses in `deployed-143.env`.
-[^fork]: `evidence/rehearsal-fork.log`. The desk's price and reset: `ShMonadExitAdapter.sol` `getFee` line 970 and `afterSwap` line 987, `MM_DISCOUNT_BPS = 30`, `CEILING_BPS = 200`, `RESET_BPS = 100`. Settings read with `getDynamicParams` and `getReserves`.
+[^fork]: `evidence/rehearsal-fork.log`. The desk's price and reset: `ShMonadExitAdapter.sol` `getFee` line 970 and `afterSwap` line 987 in the live desk 1.10.0 (lines 1028 and 1045 in 1.11.0), `MM_DISCOUNT_BPS = 30`, `CEILING_BPS = 200`, `RESET_BPS = 100`. Settings read with `getDynamicParams` and `getReserves`.
 [^model]: `evidence/data/exit-mm.md`. Loan limit `deploy.sh:57,193`; rate curve `deploy.sh:49`; borrow cap `deploy.sh:54`; the 7.2% need was found on the fork in `evidence/hardhat-fork-ush2.txt`.
 [^arb]: `alphastructures/services/digesterKeeper/src/arb.ts:4-13,42-46`.
-[^retire]: `ShMonadExitAdapter.sol` `moveEulerAccount` line 510 and `deployMmPool` line 952.
+[^retire]: `ShMonadExitAdapter.sol` `moveEulerAccount` line 510 and `deployMmPool` line 952 in the live desk 1.10.0. The steps above follow desk 1.11.0, which the v5 file installs: `moveEulerAccount` line 525 and `_moveEulerAccount` lines 530-570, `deployMmPool` line 1008 (alphastructures working tree, 2026-12-03).
+[^gov]: Read on chain 2026-12-03; the order of the signers' files is in alphastructures `custody/safe-payloads/relaunch.md`.
+[^v5]: alphastructures `custody/safe-payloads/ushmon5-1-approve-and-move.json` and `ushmon5-2-retire-old.json`, and `relaunch.md` items 3 and 4. The Delta One desk's loan: the WMON vault's `totalBorrows`, read 2026-12-03.

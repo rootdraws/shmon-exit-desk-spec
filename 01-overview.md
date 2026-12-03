@@ -59,8 +59,12 @@ Each vault has an **exit desk**, which minimizes slippage, and enables a steady 
 3. It sells that WMON for USDC through the **digester**, a Uniswap v4 pool where the desk rests small limit
    orders one tick off the market and a keeper fills them from other pools' flow.
 4. A day later the unstake pays MON back into ushMON as WMON, and the desk repays the WMON loan with it in one Euler
-   batch. The leaver has been paid in stablecoin at the fee-free rate, less a 0.3% exit fee that stays with the holders
-   who remain.
+   batch.
+
+The leaver is paid in shMON, the vault's own asset. The stablecoin from these sales only repays the vault's loan. A
+0.3% exit fee stays with the holders who remain. The order in which a leaver's shMON leaves is in
+[03-exit-desk.md](03-exit-desk.md#the-order-a-leavers-shmon-leaves-in), and how he is paid is in
+[02-operations.md](02-operations.md#paying-a-leaver-in-pieces).
 
 ## Eulerswap Integration:
 
@@ -75,6 +79,6 @@ You can read more about ushMON here.[04-ushmon.md](04-ushmon.md).
 
 [^lenders]: `alphastructures/CLAUDE.md:32`, `docs/Alpha_Structures_Architecture.md:10-11,29`.
 [^shmonad]: `evidence/data/unstake-timing-30d.md` (119 requests, read 2026-11-05); `evidence/data/shmonad-30d.md` (720 hourly reads to 2026-11-05); instant exit quotes and live fee `getCurrentUnstakeFeeRateRay() == 0.4949%` at block 123385653, Curve quotes at block 123482098, in `evidence/live-reads.md`.
-[^desk]: `alphastructures/docs/Alpha_Structures_Digester.md:3-7,25,38-39`; `docs/shmon-exit-desk-plan.md:36-43`; exit fee `contracts/core/WithdrawalHandler.sol:34-35,283`.
+[^desk]: `alphastructures/docs/Alpha_Structures_Digester.md:3-7,25,38-39`; `docs/shmon-exit-desk-plan.md:36-43`; exit fee `contracts/core/WithdrawalHandler.sol:34-35,283`; the payout is the vault's asset, shMON (`WithdrawalHandler.sol:571`).
 [^flow]: `evidence/data/instant-history.md`, monthly table (instant exits paid out 2025-12 to 2026-10).
 [^rate]: `evidence/data/rate-30d.md`: 30 days of real WMON/USDC swaps replayed with the keeper's fill rule; a $200k or $500k inventory sells in 13.5 to 35.5 hours if the keeper wins 25% of each trigger, 35.5 to 73.9 hours at 10%.

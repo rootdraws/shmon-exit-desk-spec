@@ -55,7 +55,7 @@
       <rect x="420" y="520" width="400" height="46" rx="3" fill="#ffffff" stroke="#8a948f" stroke-dasharray="5 4"/>
       <text x="436" y="540" fill="#5f6b69" font-size="11.5">•</text><text x="448" y="540" fill="#5f6b69" font-size="11.5">A refused desk step waits 5 minutes.</text>
       <text x="436" y="556" fill="#5f6b69" font-size="11.5">•</text><text x="448" y="556" fill="#5f6b69" font-size="11.5">A failed loan bundle blocks bundles for 15 minutes.</text>
-      <rect x="420" y="584" width="400" height="208" rx="3" fill="#ffffff" stroke="#17201f"/>
+      <rect x="420" y="584" width="400" height="190" rx="3" fill="#ffffff" stroke="#17201f"/>
       <text x="436" y="608" font-weight="600">Pause and prices</text>
       <text x="436" y="628" fill="#5f6b69">•</text><text x="448" y="628" fill="#5f6b69">When paused, the bot still repays, sells, hedges and settles.</text>
       <text x="436" y="646" fill="#5f6b69">•</text><text x="448" y="646" fill="#5f6b69">Paused, it takes deposits but cannot borrow or pay leavers.</text>
@@ -63,9 +63,8 @@
       <text x="436" y="682" fill="#5f6b69">•</text><text x="448" y="682" fill="#5f6b69">It unpauses after 30 min at or under 52.5%.</text>
       <text x="436" y="700" fill="#5f6b69">•</text><text x="448" y="700" fill="#5f6b69">A manual pause stays until someone lifts it.</text>
       <text x="436" y="718" fill="#5f6b69">•</text><text x="448" y="718" fill="#5f6b69">The share price moves at most 3% an hour in its own unit.</text>
-      <text x="436" y="736" fill="#5f6b69">•</text><text x="448" y="736" fill="#5f6b69">The oracle posts every 30 min, or on a 1% move.</text>
-      <text x="436" y="754" fill="#5f6b69">•</text><text x="448" y="754" fill="#5f6b69">Delta Neutral posts on a 0.2% move instead.</text>
-      <text x="436" y="772" fill="#5f6b69">•</text><text x="448" y="772" fill="#5f6b69">An empty vault ticks every 5 min and posts every 2 h.</text>
+      <text x="436" y="736" fill="#5f6b69">•</text><text x="448" y="736" fill="#5f6b69">Both vaults post every 30 min, or on a 1% move.</text>
+      <text x="436" y="754" fill="#5f6b69">•</text><text x="448" y="754" fill="#5f6b69">An empty vault ticks every 5 min and posts every 2 h.</text>
       <text x="860" y="30" font-weight="600" font-size="13">The rules</text>
       <rect x="860" y="44" width="340" height="208" rx="3" fill="#d9efe9" stroke="#0a7f6a" stroke-width="2"/>
       <text x="876" y="68" font-weight="600">Opening and growing</text>
@@ -97,10 +96,10 @@
       <text x="876" y="590" fill="#5f6b69">•</text><text x="888" y="590" fill="#5f6b69">First it borrows WMON and sells it on v4, then v3.</text>
       <text x="876" y="608" fill="#5f6b69">•</text><text x="888" y="608" fill="#5f6b69">Then the instant redemption, then Curve, within 1.5%.</text>
       <text x="876" y="626" fill="#5f6b69">•</text><text x="888" y="626" fill="#5f6b69">Each WMON sale fills at most 2% under the oracle.</text>
-      <text x="876" y="644" fill="#5f6b69">•</text><text x="888" y="644" fill="#5f6b69">The controlled unwind sells from 60% to 59%.</text>
+      <text x="876" y="644" fill="#5f6b69">•</text><text x="888" y="644" fill="#5f6b69">The controlled unwind sells from 60% down to 52.5%.</text>
       <text x="876" y="662" fill="#5f6b69">•</text><text x="888" y="662" fill="#5f6b69">Each of its steps trims the short by up to a quarter.</text>
       <text x="876" y="680" fill="#5f6b69">•</text><text x="888" y="680" fill="#5f6b69">Euler liquidates at 80%, so it carries more loan.</text>
-      <rect x="860" y="716" width="340" height="226" rx="3" fill="#f3e1e1" stroke="#8a2b2b" stroke-width="2"/>
+      <rect x="860" y="716" width="340" height="244" rx="3" fill="#f3e1e1" stroke="#8a2b2b" stroke-width="2"/>
       <text x="876" y="740" font-weight="600">Paying leavers</text>
       <text x="876" y="760" fill="#5f6b69">•</text><text x="888" y="760" fill="#5f6b69">The oldest batch is paid first.</text>
       <text x="876" y="778" fill="#5f6b69">•</text><text x="888" y="778" fill="#5f6b69">Idle shMON pays it when it covers the batch.</text>
@@ -109,9 +108,10 @@
       <text x="876" y="832" fill="#5f6b69">•</text><text x="888" y="832" fill="#5f6b69">All chain steps go out in one bundle.</text>
       <text x="876" y="850" fill="#5f6b69">•</text><text x="888" y="850" fill="#5f6b69">Curve takes any sale over $10 under 0.15% cost.</text>
       <text x="876" y="868" fill="#5f6b69">•</text><text x="888" y="868" fill="#5f6b69">A desk chunk is capped at 4 hours of sales.</text>
-      <text x="876" y="886" fill="#5f6b69">•</text><text x="888" y="886" fill="#5f6b69">It is also capped at 92% of the lender's room.</text>
-      <text x="876" y="904" fill="#5f6b69">•</text><text x="888" y="904" fill="#5f6b69">Any leftover under $1,000 is sold at market.</text>
-      <text x="876" y="922" fill="#5f6b69">•</text><text x="888" y="922" fill="#5f6b69">Holders who stay keep the 0.30% exit fee.</text>
+      <text x="876" y="886" fill="#5f6b69">•</text><text x="888" y="886" fill="#5f6b69">It is also capped at what lenders can spare.</text>
+      <text x="876" y="904" fill="#5f6b69">•</text><text x="888" y="904" fill="#5f6b69">Spare means the loan stays under the unwind line.</text>
+      <text x="876" y="922" fill="#5f6b69">•</text><text x="888" y="922" fill="#5f6b69">Any leftover under $1,000 is sold at market.</text>
+      <text x="876" y="940" fill="#5f6b69">•</text><text x="888" y="940" fill="#5f6b69">Holders who stay keep the 0.30% exit fee.</text>
       </g>
     </g>
 </svg>

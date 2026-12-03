@@ -65,7 +65,8 @@ A lower limit costs the desk more parked shMON and nothing else.
 | 90% | 30.0% | 24.3% | 0.072% | 24% |
 | 98% and up | 50.0% | 44.1% | 0.111% | 37% |
 
-At 90% use the desk keeps about 0.23% of each sale after interest. A cheaper curve, 6% idle to 12% at the kink, was
+At 90% use the desk keeps about 0.23% of each sale after interest. On 2026-12-03 the vault was fully used (see
+[09-current-state-and-next.md](09-current-state-and-next.md)), so the desk paid the 50% top rate and kept about 0.19%. A cheaper curve, 6% idle to 12% at the kink, was
 tested and dropped. It would leave the desk more margin but pay lenders too little to draw them in.
 
 The vault keeps 10% of the interest as a fee.

@@ -1,20 +1,24 @@
 # 12. Revenue flows
 
-What makes money, how much, and where it goes. The admin Safe was handed over to AlphaGrowth on 2026-11-25, so its performance
-fees and the Euler interest fee count as AlphaGrowth's below.[^fees]
+What makes money, how much, and where it goes. Since 2026-11-25 the admin Safe acts only through a 1-day timelock, and
+the AlphaGrowth Safe (3 of 8 signers) queues every change in it. So the performance fees and the Euler interest fee count
+as AlphaGrowth's below.[^fees]
 
 ## What TVL means here
 
-TVL is the shMON depositors put into the two vaults, in dollars. The bot levers it to the 43% target, so $2M of TVL
-becomes:
+TVL is the shMON depositors put into the two vaults, in dollars. The bot borrows against it up to the 43% target. Part
+of each dollar also goes to Hyperliquid as margin for the short, so less of it is levered. With $1M in each vault, $2M
+of TVL becomes:[^book]
 
-| Piece | At $2M TVL | Formula |
-|---|---|---|
-| shMON collateral | about $3.5M | TVL ÷ (1 − 0.43) |
-| Stablecoin borrowed | about $1.5M | TVL × 0.43 ÷ (1 − 0.43) |
+| Piece | Delta One, per $1 | Delta Neutral, per $1 | At $2M TVL |
+|---|---|---|---|
+| shMON collateral | $1.49 | $1.15 | about $2.64M |
+| Stablecoin borrowed | $0.64 | $0.49 | about $1.14M |
+| Short on Hyperliquid | $0.49 | $1.15 | about $1.64M |
+| Margin for the short | $0.15 | $0.35 | about $0.49M |
 
-The depositors still own $2M: $3.5M of shMON less the $1.5M loan. WMON lending is not part of TVL. It grows with the
-EulerSwap pools' volume.
+The depositors still own $2M: $2.64M of shMON less the $1.14M loan, plus $0.49M of margin. WMON lending is not part
+of TVL. It grows with the EulerSwap pools' volume.
 
 ## What makes money
 
@@ -41,40 +45,39 @@ rise. Because it also charges the climb back after a dip, that comes to about 21
 ![Revenue flows at $1M per vault, live net carry, 150,000 MON of pool buys per 20 hours](figures/revenue-flows.svg)
 
 **Calculator:** [`calculator/revenue-calculator.html`](calculator/revenue-calculator.html). Download it and open it in a
-browser to change any input and see every flow update. Its defaults give the table below.
+browser to change any input and see every flow update.
 
 | Receiver | From | $ a year |
 |---|---|---|
-| Admin Safe, AlphaGrowth | performance fees: 8,579 from Delta One, 23,869 from Delta Neutral | 32,448 |
-| AlphaGrowth Euler Safe | the Euler interest fee on WMON and USDC loans | 8,747 |
-| Holders, both vaults | carry, exit fees, pool margin and routing savings, after the performance fee: 35,843 Delta One, 148,689 Delta Neutral | 184,532 |
-| USDC lenders on Euler | the vaults' loan interest, after the Euler fee | 78,215 |
-| WMON lenders | the desks' WMON interest, after the Euler fee | 512 |
+| Admin Safe, AlphaGrowth | performance fees: 8,957 from Delta One, 24,103 from Delta Neutral | 33,060 |
+| AlphaGrowth Euler Safe | the Euler interest fee on WMON and USDC loans | 6,580 |
+| Holders, both vaults | carry, exit fees, pool margin and routing savings, after the performance fee: 37,014 Delta One, 150,004 Delta Neutral | 187,018 |
+| USDC lenders on Euler | the vaults' loan interest, after the Euler fee | 58,909 |
+| WMON lenders | the desks' WMON interest, after the Euler fee | 312 |
 
 Inputs:
 - $1M in each vault, with 10% of TVL withdrawn a month.
-- A 43% loan, 60% of it on Euler at 9.6%.
+- The book above: a $1.14M loan, 60% of it on Euler at 9.6%.
 - 150,000 MON of pool buys every 20 hours, split evenly between the desks.
-- 170,000 MON of WMON lending, a 20-hour unstake, and MON at $0.0146.
+- 170,000 MON of WMON lending, a 20-hour unstake, and MON at $0.0089 (Chainlink, 2026-12-03).
 
 ## Net carry
 
-Per $1 deposited at the 43% target, Delta One holds $1.49 of shMON, a $0.64 loan and a $0.49 short. Delta Neutral holds
-$1.15 of shMON, a $0.49 loan and a $1.15 short.
+Each line below applies a yearly rate to the book per $1 in the first table.
 
 | Per $1 deposited | Delta One | Delta Neutral | Rate used |
 |---|---|---|---|
-| shMON staking | +16.4% | +12.7% | 11.01% a year |
+| shMON staking | +16.4% | +12.6% | 11.01% a year |
 | MON funding paid to shorts | +3.5% | +8.1% | 7.03% a year, Hyperliquid's 30-day average |
-| Stablecoin interest | −5.2% | −4.0% | 8.06%: 60% on Euler at 9.6%, 40% on Neverland at 5.74% |
-| Total in dollars | 14.7% | 16.7% | |
-| Net carry used above | **3.7%** | **16.7%** | |
+| Stablecoin interest | −5.0% | −3.9% | 7.80%: 60% on Euler at 9.6%, 40% on Neverland at 5.1% (2026-12-03) |
+| Total in dollars | 14.9% | 16.9% | |
+| Net carry used above | **3.9%** | **16.9%** | |
 
 Delta One's share price is counted in shMON, so its holders' own 11.0% staking yield is taken out of its net carry.
 Neverland pays nothing on supplied shMON, and trading fees and the cost of building the book are left out.
 
-The 60% Euler share assumes $1M of USDC lending arrives on the Euler cluster. With only Neverland, the loan costs 5.74%,
-and net carry is 5.2% on Delta One and 17.9% on Delta Neutral.
+The 60% Euler share assumes about $0.7M of USDC lending arrives on the Euler cluster. With only Neverland, the loan
+costs 5.1%, and net carry is 5.6% on Delta One and 18.2% on Delta Neutral.
 
 ## Formulas
 
@@ -88,7 +91,8 @@ and net carry is 5.2% on Delta One and 17.9% on Delta Neutral.
 - **Performance fee** = 10% × (vault gain + carry × (churn − 1)). Churn is 2.12 on Delta One and 1.40 on Delta Neutral.
   It measures how much more fee comes from charging every rise, including the climb back after a dip, in a replay of
   Hyperliquid's hourly MON funding from 2025-10-08 to 2026-11-18.
-- **Euler loan interest** = TVL × 0.43 ÷ 0.57 × Euler share × Euler rate. Lenders get 90%, and AlphaGrowth 10%.
+- **Euler loan interest** = each vault's TVL × its loan per $1 (0.64 on Delta One, 0.49 on Delta Neutral) × Euler
+  share × Euler rate. Lenders get 90%, and AlphaGrowth 10%.
 
 ## The live revenue page
 
@@ -105,6 +109,8 @@ refreshes every minute. Nothing on it can be edited.
 | Exit desks, last 30 days | pool buys, keeper arbitrage, exit fees and routing savings |
 | Euler interest | today's loans times today's rate, split 90% to lenders and 10% to AlphaGrowth |
 
-Yearly figures are the last 30 days × 365 ÷ 30.
+Yearly figures are the last 30 days × 365 ÷ 30. Both vaults hold deposits now, so the performance fee lines show
+fees actually charged.
 
-[^fees]: Fees and receivers read on chain, 2026-11-18 and 2026-11-19. Code: `StrategyControllerSettings.sol`, `WithdrawalHandler.sol`, `MonadRouter.sol`.
+[^fees]: Fees and receivers read on chain on 2026-11-18 and 2026-11-19, and read again unchanged on 2026-12-03. Code: `StrategyControllerSettings.sol`, `WithdrawalHandler.sol`, `MonadRouter.sol`.
+[^book]: The book shape is the bot's own, `steadyCollateralPerEquity` in `services/rebalancingBot/src/policy/worstFallPolicy.ts`. Inputs: target loan V = 0.43; resting delta d = 1 on Delta One and 0 on Delta Neutral; margin per dollar of short μ = (0.2857 + 0.0005 fee) × 1.05 buffer = 0.3005. Collateral per $1 C = 1 + (V − (1 − d) × μ) ÷ (1 + μ − V): 1 + 0.43 ÷ 0.8705 = 1.494 on Delta One, and 1 + 0.1295 ÷ 0.8705 = 1.149 on Delta Neutral. Loan = V × C: 0.642 and 0.494. Short = C − d: 0.494 and 1.149. Margin = μ × short: 0.148 and 0.345. At $1M a vault the loan is $642k + $494k = $1.136M, and 60% of it on Euler is $682k. At 9.6% that is $65,455 of interest a year: $58,909 to lenders and $6,545 to AlphaGrowth. The WMON fee adds $35.

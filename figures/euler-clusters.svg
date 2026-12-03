@@ -37,13 +37,13 @@
       <!-- our cluster -->
       <rect x="320" y="30" width="570" height="620" rx="4" fill="none" stroke="#17201f" stroke-dasharray="6 4"/>
       <text x="336" y="54" font-weight="600">Our cluster</text>
-      <text x="430" y="54" fill="#5f6b69">Our deployer key 0x5011…0253 governs every vault.</text>
+      <text x="430" y="54" fill="#5f6b69">The AlphaGrowth Safe governs every vault and the router.</text>
 
       <rect x="350" y="80" width="230" height="80" rx="3" fill="#ffffff" stroke="#17201f"/>
       <text x="366" y="104" font-weight="600">shMON vault</text>
       <text x="470" y="104" fill="#5f6b69" font-family="IBM Plex Mono, Menlo, monospace" font-size="11">eshMON-6</text>
       <text x="366" y="126" fill="#5f6b69">It holds collateral and never lends.</text>
-      <text x="366" y="146" font-family="IBM Plex Mono, Menlo, monospace" font-size="11">cap 200M shMON (~$4.9M)</text>
+      <text x="366" y="146" font-family="IBM Plex Mono, Menlo, monospace" font-size="11">cap 200M shMON (~$2.9M)</text>
 
       <rect x="350" y="180" width="230" height="80" rx="3" fill="#ffffff" stroke="#17201f"/>
       <text x="366" y="204" font-weight="600">USDC vault</text>
@@ -73,7 +73,7 @@
       <text x="366" y="464" fill="#5f6b69">LTV 93/95 ushMON</text>
       <text x="366" y="486" fill="#5f6b69">Rate: 20% idle, 30% at 90% use.</text>
       <text x="366" y="506" font-family="IBM Plex Mono, Menlo, monospace" font-size="11">cap 727M, borrow 654M</text>
-      <text x="366" y="522" font-family="IBM Plex Mono, Menlo, monospace" font-size="11">(~$10M)</text>
+      <text x="366" y="522" font-family="IBM Plex Mono, Menlo, monospace" font-size="11">(~$6.5M)</text>
 
       <rect x="660" y="400" width="210" height="154" rx="3" fill="#ffffff" stroke="#17201f"/>
       <text x="676" y="424" font-weight="600">ushMON</text>

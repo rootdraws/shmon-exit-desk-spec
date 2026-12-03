@@ -18,7 +18,7 @@ Almost all shMON leaves through shMonad's own two exits. Very little trades on D
 | Pool size | target 6.41M MON, available 2.86M MON on average |
 | The pool's fee income | 6.5% a year on its target, 14.5% on what it held |
 
-Each month since launch:
+Each month, starting with the first full month after launch:
 
 | Month | Exits | MON paid out | $ paid out | $ sent to the slow unstake |
 |---|---|---|---|---|
@@ -68,8 +68,8 @@ On 2026-11-05 the MON/USDC flow split across four venues, in dollars bought and 
 | Fee | 0.41% | 0.55% | 0.73% | 0.485% |
 | Refill after a drain, MON per hour | | 1,258 | 37,378 | |
 
-The desk's 0.30% discount beats the instant exit's fee in at least 9 of 10 hours. shMonad holds 329.2M MON, and
-1 shMON is worth 1.6544 MON.
+The desk's 0.30% discount beats the instant exit's fee in at least 9 of 10 hours. On 2026-12-03 shMonad held 404.6M
+MON, and 1 shMON was worth 1.6614 MON.
 
 ## Capacity
 
@@ -105,7 +105,7 @@ Each emergency sale goes to whichever of the first two pools pays more. Together
 | Lender | USDC | USDT0 | Note |
 |---|---|---|---|
 | Neverland | 118,279 | 19,273 | 85.8% and 89.1% used, rate jump at 90%, read 2026-11-19 |
-| Our Euler cluster | 0 | 0 | No lenders yet, read 2026-11-20. |
+| Our Euler cluster | 0 | 0 | No lenders yet, read 2026-12-03. |
 
 **Swapping USDC and USDT0 on Curve.** On 2026-11-09:
 - USDC to USDT0 paid a premium of 0.083% at $10k and 0.045% at $160k.
@@ -113,6 +113,29 @@ Each emergency sale goes to whichever of the first two pools pays more. Together
 
 A replay of a week of Curve trading shows a USDT0 sell order one blip better than Curve would fill about 63,000 to
 66,500 USDT0 a day.
+
+## The order of the exit routes
+
+When the bot must turn shMON into WMON, it tries the routes in this order:[^ladder]
+
+1. It sells on Curve while Curve pays within 0.15% of shMonad's rate.
+2. It borrows WMON against the shMON from our WMON vault, whenever that vault has any to lend. This is called
+   borrow-to-fill.
+3. It uses shMonad's instant redemption, then Curve, each while the price is within 0.8% of the rate.
+4. It starts the one-day unstake, alongside the digester's resting orders.
+
+Measured on 2026-12-02, with each cost in bps, hundredths of a percent:
+
+| Route | Cost |
+|---|---|
+| Curve, up to $1,000 | 2.4 bps |
+| Curve, $5,000 | 4.7 bps |
+| Curve, $10,000 | 7.4 bps |
+| Curve, above about $40,000 | The price collapses, because the pool holds only about $43,600 of WMON. |
+| Instant redemption, up to $25,000 | about 30 bps |
+
+Borrow-to-fill has almost nothing to lend today. See
+[06-euler-cluster-and-neverland.md](06-euler-cluster-and-neverland.md).
 
 ## The desk's return, modeled
 
@@ -129,5 +152,9 @@ It buys from outside sellers only in hours when it beats the instant exit's fee.
 The vault's own exits drive the return, and outside sellers add a few points. For comparison, shMonad's instant exit
 earns about 8% a year on its capital. These are model figures, not measured returns.[^model]
 
-[^sources]: Read from Monad by the scripts in `alphastructures/services/rebalancingBot/test/sim/` (`instantExits.ts`, `instantExitHistory.ts`, `shmonadHistory.ts`, `unstakeTiming.ts`, `backfill.ts`, `replay.ts`, `exitMm.sim.ts`), copied under `evidence/data/`. Instant exits: `instant-exits-30d.json`, `instant-history.md`, `instant-history-daily.csv`. Unstake time: `unstake-timing-30d.md`. DEX flow: `rate-30d.md`, `rate-30d.json` (1,018,207 swaps over 721 hours), `flow-24h-2026-11-05.json`. Fee and depth: `shmonad-30d.md`, `shmonad-1d.md`. Digester replay: `rate-30d.md:16-31`. Live reads, the emergency sale depth (block 123451592) and Neverland (block 123490679): `evidence/live-reads.md`. Curve quotes: `docs/Alpha_Structures_Rebalancing_Policy.md:278`; stable replay `digester-flow/stable-fill/quote-168-*.json`. The no-delay allowance is the ushMON audit's L2.
+The model borrows WMON at 7.78% a year. Today our WMON vault is fully lent at 50% a year (see
+[06-euler-cluster-and-neverland.md](06-euler-cluster-and-neverland.md)), so these returns do not hold until lenders add WMON.
+
+[^sources]: Read from Monad by the scripts in `alphastructures/services/rebalancingBot/test/sim/` (`instantExits.ts`, `instantExitHistory.ts`, `shmonadHistory.ts`, `unstakeTiming.ts`, `backfill.ts`, `replay.ts`, `exitMm.sim.ts`), copied under `evidence/data/`. Instant exits: `instant-exits-30d.json`, `instant-history.md`, `instant-history-daily.csv`. Unstake time: `unstake-timing-30d.md`. DEX flow: `rate-30d.md`, `rate-30d.json` (1,018,207 swaps over 721 hours), `flow-24h-2026-11-05.json`. Fee and depth: `shmonad-30d.md`, `shmonad-1d.md`. Digester replay: `rate-30d.md:16-31`. Live reads, the emergency sale depth (block 123451592) and Neverland (block 123490679): `evidence/live-reads.md`. Curve quotes: `docs/Alpha_Structures_Rebalancing_Policy.md:292`; stable replay `digester-flow/stable-fill/quote-168-*.json`. The no-delay allowance is the ushMON audit's L2. shMonad's size and rate on 2026-12-03: `totalAssets` 404,649,372 MON and `convertToAssets(1e18)` 1.6614.
+[^ladder]: Root's order of 2026-11-19, confirmed 2026-12-02; the market-sale rung is in alphastructures `docs/Alpha_Structures_Rebalancing_Policy.md:95`, and the ladder's tests are listed under Issues page row 13 in `docs/Test_Coverage.md`. Costs measured 2026-12-02.
 [^model]: `evidence/data/exit-mm.md`, 2026-11-05: the borrow-to-fill design ("Design 2"), lending idle WMON at 4.95% and borrowing at 7.78% (`exitMm.sim.ts:26-36`).

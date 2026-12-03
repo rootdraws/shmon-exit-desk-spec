@@ -64,7 +64,7 @@
 
       <rect x="60" y="214" width="260" height="96" rx="3" fill="#f3e1e1" stroke="#8a2b2b" stroke-width="2"/>
       <text x="76" y="236" font-weight="600">Admin Safe, 1 of 1</text>
-      <text x="76" y="254" font-family="IBM Plex Mono, Menlo, monospace" font-size="11">0xC94d…9CfD</text>
+      <text x="76" y="254" font-family="IBM Plex Mono, Menlo, monospace" font-size="11">0xC94d…CF9D</text>
       <text x="76" y="272" fill="#5f6b69">It upgrades contracts and sets fees.</text>
       <text x="76" y="290" fill="#5f6b69">It can halt, withdraw and open pools.</text>
 
@@ -89,7 +89,7 @@
       <text x="376" y="416" font-weight="600">Euler cluster: a router and shMON, USDC, USDT0, WMON vaults</text>
       <text x="376" y="436" fill="#5f6b69">The AlphaGrowth Safe sets prices, caps and loan lines.</text>
       <text x="376" y="454" fill="#5f6b69">The AlphaGrowth Safe receives 10% of the interest.</text>
-      <text x="376" y="472" fill="#5f6b69">The dev deployer is the only lender, with 929.88 WMON.</text>
+      <text x="376" y="472" fill="#5f6b69">The dev deployer is the only lender, with about 933 WMON.</text>
 
       <rect x="360" y="520" width="470" height="96" rx="3" fill="#ffffff" stroke="#17201f"/>
       <text x="376" y="542" font-weight="600">ushMON 0xa753…8C5e and the two EulerSwap pools</text>
@@ -118,7 +118,7 @@
       <text x="916" y="290" fill="#5f6b69">The executor may move margin and trade.</text>
       <text x="916" y="308" fill="#5f6b69">Its Roles module allows nothing else.</text>
       <text x="916" y="326" fill="#5f6b69" font-size="11">API wallet AS_SHMON_USDC ends Jan 2027.</text>
-      <text x="916" y="344" fill="#5f6b69">It holds $1.50 on Hyperliquid.</text>
+      <text x="916" y="344" fill="#5f6b69">It had $12.96 of margin on 2026-12-03.</text>
 
       <rect x="900" y="394" width="280" height="150" rx="3" fill="#ffffff" stroke="#17201f"/>
       <text x="916" y="416" font-weight="600">Hedge Safe, Delta Neutral</text>
@@ -127,11 +127,11 @@
       <text x="916" y="470" fill="#5f6b69">The executor may move margin and trade.</text>
       <text x="916" y="488" fill="#5f6b69">Its Roles module allows nothing else.</text>
       <text x="916" y="506" fill="#5f6b69" font-size="11">API wallet AS_SHMUSDC_D0 ends Jan 2027.</text>
-      <text x="916" y="524" fill="#5f6b69">It holds $0.15 on Hyperliquid.</text>
+      <text x="916" y="524" fill="#5f6b69">It had $31.32 of margin on 2026-12-03.</text>
 
       <rect x="900" y="574" width="280" height="96" rx="3" fill="#f3e1e1" stroke="#8a2b2b" stroke-width="2"/>
       <text x="916" y="596" font-weight="600">Admin Safe on HyperEVM</text>
-      <text x="916" y="614" font-family="IBM Plex Mono, Menlo, monospace" font-size="11">0xC94d…9CfD · same address · 1 of 1</text>
+      <text x="916" y="614" font-family="IBM Plex Mono, Menlo, monospace" font-size="11">0xC94d…CF9D · same address · 1 of 1</text>
       <text x="916" y="632" fill="#5f6b69">The same 1-day timelock owns it.</text>
       <text x="916" y="650" fill="#5f6b69">It can act for either hedge Safe.</text>
 

@@ -70,8 +70,8 @@
       <text x="400" y="252" fill="#5f6b69">It borrows WMON against it, and the digester sells that WMON.</text>
 
       <text x="400" y="286" font-weight="600" font-size="12">Chunk size</text>
-      <text x="400" y="306" fill="#5f6b69">A chunk is the smallest of three amounts.</text>
-      <text x="400" y="324" fill="#5f6b69">They are what is left, 4 hours of pace, or 92% of lender room.</text>
+      <text x="400" y="306" fill="#5f6b69">A chunk stops at what is left or at 4 hours of pace.</text>
+      <text x="400" y="324" fill="#5f6b69">It also stops where a lender's loan would pass its unwind line.</text>
       <text x="400" y="342" fill="#5f6b69">Chunks run one at a time, and under $1,000 swaps at market.</text>
 
       <text x="400" y="376" font-weight="600" font-size="12">Pace</text>

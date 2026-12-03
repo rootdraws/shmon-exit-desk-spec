@@ -4,7 +4,7 @@
 
 | Repo | Version | Used for |
 |---|---|---|
-| [alphagrowth/alphastructures](https://github.com/alphagrowth/alphastructures), private | branch `shmon-release-2026-11-18` at `a539a19`, not yet merged into `master` (`268892c`) | the vaults, the exit desk, the bot, the tests and the docs |
+| [alphagrowth/alphastructures](https://github.com/alphagrowth/alphastructures), private | branch `shmon-release-2026-11-18` at `16793c0`, plus uncommitted work from 2026-12-01 to 2026-12-03 (handler 1.13.0, controller 1.18.0); not yet merged into `master` (`268892c`) | the vaults, the exit desk, the bot, the tests and the docs |
 | [rootdraws/ushMON](https://github.com/rootdraws/ushMON), private | `b3ba1bf` | the unstaking shMON vault |
 | Our Euler deploy scripts | copied in this repo under [`sources/ag-euler/`](sources/ag-euler/) | deploying the cluster, EulerSwap and ushMON |
 
@@ -39,14 +39,17 @@ Links go to Monadscan.
 | StrategyController implementation 1.16.0 | [0x2cE43698496BB52E2ce3aD506e7367a02b7A6aE6](https://monadscan.com/address/0x2cE43698496BB52E2ce3aD506e7367a02b7A6aE6) | same |
 | Settings implementation 1.16.0 | [0x6B25C62bB8732669174E42CD571839b4AAa3C113](https://monadscan.com/address/0x6B25C62bB8732669174E42CD571839b4AAa3C113) | same |
 | WithdrawalHandler implementation 1.11.0 | [0xA26047836A996d81bEA2b3A017E99825Db3D0b9d](https://monadscan.com/address/0xA26047836A996d81bEA2b3A017E99825Db3D0b9d) | same |
+| WithdrawalHandler implementation 1.13.0, deployed 2026-12-03, waits on the signers | [0xB414208c9dd50371D9f8FE80f0d822eF7644Ce9b](https://monadscan.com/address/0xB414208c9dd50371D9f8FE80f0d822eF7644Ce9b) | same |
+| StrategyController implementation 1.18.0, deployed 2026-12-03, waits on the signers | [0x87796327f1D7e299572a4BB44E2ffb0e941be6FC](https://monadscan.com/address/0x87796327f1D7e299572a4BB44E2ffb0e941be6FC) | same |
 | Exit desk implementation 1.10.0 | [0x74eCd223208D812098487D4090d964005370BDc7](https://monadscan.com/address/0x74eCd223208D812098487D4090d964005370BDc7) | same |
 | Stable desk implementation 1.3.0 | [0x640c3af4878961d461ddd2dde508641d6464a501](https://monadscan.com/address/0x640c3af4878961d461ddd2dde508641d6464a501) | same |
 | ushMON, one vault for both desks | [0xa753E24B0986567EDAd75f784664Ec11336f8C5e](https://monadscan.com/address/0xa753E24B0986567EDAd75f784664Ec11336f8C5e) | same |
+| ushMON v5, deployed 2026-11-27, waits on the signers | [0x06256383d77F29e1e28a7356B83Ad33EDb13Db08](https://monadscan.com/address/0x06256383d77F29e1e28a7356B83Ad33EDb13Db08) | same |
 | EulerSwap pool, the public buyer | [0x56aEAB6F7a33573CdEF9B59a8d330F0e1b2128A8](https://monadscan.com/address/0x56aEAB6F7a33573CdEF9B59a8d330F0e1b2128A8) | [0x19241Ff986e1dFE848A8C2a8AC2C21C0E7cFe8a8](https://monadscan.com/address/0x19241Ff986e1dFE848A8C2a8AC2C21C0E7cFe8a8) |
 | Admin Safe | [0xC94dd8e928D681bd85BeB94a8729709d189cCF9D](https://monadscan.com/address/0xC94dd8e928D681bd85BeB94a8729709d189cCF9D) | same |
 
-Source: `alphastructures/deploy/deployments/production/*.json`. Every implementation was read from its proxy on chain
-on 2026-11-20.
+Source: `alphastructures/deploy/deployments/production/*.json` and `custody/safe-payloads/relaunch.md`. Every live
+implementation was read from its proxy on chain on 2026-11-20, and again on 2026-12-03 with no change.
 
 **Keys and roles** (from [02-operations.md](02-operations.md))
 
@@ -59,6 +62,7 @@ on 2026-11-20.
 | Freeze module | 0x6c3A2bE9c75b5ed1b8144EB970Bcd35A52F93D4d | same |
 | Timelock, owner of the admin Safe (1 day) | 0x9276695295c90b10f2EDA9c08188e43aB7b05Baf | same |
 | AlphaGrowth Safe that queues in the timelock, 3 of 8 | Monad 0x4f894Bfc9481110278C356adE1473eBe2127Fd3C, HyperEVM 0xbc0f1A815242dF0EdcdFf5e08bb5825f6850b31f | same |
+| AlphaGrowth Safe on HyperEVM that takes over the timelock, 6 of its 8 signers so far | 0x4f894Bfc9481110278C356adE1473eBe2127Fd3C | same |
 
 **Markets the desk uses** (from [03-exit-desk.md](03-exit-desk.md))
 
@@ -116,6 +120,8 @@ on 2026-11-20.
 | USDC | 0x754704Bc059F8C67012fEd69BC8A327a5aafb603 |
 | USDT0 | 0xe7cd86e13AC4309349F30B3435a9d337750fC82D |
 | Neverland pool | [0x80F00661b13CC5F6ccd3885bE7b4C9c67545D585](https://monadscan.com/address/0x80F00661b13CC5F6ccd3885bE7b4C9c67545D585) |
+| Chainlink shMON/MON rate feed, read by the 1.13.0 handler | 0x54a1020d118b9bef3f3a4ec8e24aeec9dfdbe4c3 |
+| Chainlink MON/USD feed, read by the 1.13.0 handler | 0xBcD78f76005B7515837af6b50c7C52BCf73822fb |
 | Neverland aTokens: shMON, USDC, USDT0 | 0xC64d73Bb8748C6fA7487ace2D0d945B6fBb2EcDe, 0x38648958836eA88b368b4ac23b86Ad44B0fe7508, 0x39F901c32b2E0d25AE8DEaa1ee115C748f8f6bDf |
 
 ## Files cited, by component
@@ -134,7 +140,13 @@ on 2026-11-20.
   `services/rebalancingBot/src/planner/panic.ts`, `custody/release-panic-143.ts`, `custody/deployments/release-panic-143.json`.
 - Loan lines, pause and hedge orders: `custody/set-ltv-lines-143.ts`, `custody/release-pause-143.ts`,
   `contracts/core/Vault.sol`, `packages/shared/src/modes.ts`, `services/rebalancingBot/src/actions/venue.ts`.
-- Tests: `contracts/test/NeverlandMarketAdapter/ShMonadExit*.fork.test.ts`, `services/rebalancingBot/test/planner/marketSell.test.ts`,
+- Paying a leaver in pieces and the signers' files: `custody/safe-payloads/relaunch.md` and the files it lists
+  (`deposit-cap-25k.json`, `pay-in-parts-upgrade.json`, `ushmon5-1-approve-and-move.json`, `ushmon5-2-retire-old.json`,
+  `hyperevm-1-add-signers.json`, `hyperevm-2-move-timelock.json`, `cre-monad-rights.json`, `cre-hyperevm-rights.json`),
+  `custody/release-parts-143.ts`, `custody/test/DepositCap.t.sol`,
+  `contracts/test/WithdrawalHandler/PayInParts.fork.test.ts`, `services/rebalancingBot/test/planner/payoutRules.sim.ts`,
+  `services/creBackup/README.md`.
+- Tests: `docs/Test_Coverage.md` (every test, as of 2026-12-02), `contracts/test/NeverlandMarketAdapter/ShMonadExit*.fork.test.ts`, `services/rebalancingBot/test/planner/marketSell.test.ts`,
   `services/rebalancingBot/test/panicFills.test.ts`,
   `services/rebalancingBot/test/sim/multi/final.ts`, `services/rebalancingBot/test/sim/multi/harness/*`,
   `docs/testbook.md`, `docs/audits/2026_11_15_Unstaking_shMON_Vault_Audit/report.md`.

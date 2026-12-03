@@ -4,7 +4,7 @@ A specification of Alpha Structures' shMON vaults on Monad, and of how a leaver'
 That covers the exit desk, the unstaking shMON vault (ushMON), the digester pool, and the EulerSwap pool that buys
 shMON from anyone at shMonad's rate less 0.30%.
 
-Checked page by page against the code and the chain on 2026-11-20. Claims cite the code or a dated file in
+Checked page by page against the code and the chain on 2026-12-03. Claims cite the code or a dated file in
 [`evidence/`](evidence/).
 
 ## Reading order
@@ -12,8 +12,8 @@ Checked page by page against the code and the chain on 2026-11-20. Claims cite t
 | Page | What it covers |
 |---|---|
 | [01-overview.md](01-overview.md) | What the product is, and why leaving shMON is the hard part |
-| [02-operations.md](02-operations.md) | How a vault runs: its settings, the bot's rules, the keys and the two live vaults |
-| [03-exit-desk.md](03-exit-desk.md) | What the exit desk does: the unstake, the digester, the WMON loan and the emergency sale |
+| [02-operations.md](02-operations.md) | How a vault runs: its settings, the bot's rules, paying leavers, the keys, the changes waiting on the signers and the two live vaults |
+| [03-exit-desk.md](03-exit-desk.md) | What the exit desk does: the order a leaver's shMON leaves in, the unstake, the digester, the WMON loan and the emergency sale |
 | [04-ushmon.md](04-ushmon.md) | The unstaking shMON vault: how it works, its security review and its tests |
 | [05-eulerswap.md](05-eulerswap.md) | The pool that buys anyone's shMON, and what capital it needs |
 | [06-euler-cluster-and-neverland.md](06-euler-cluster-and-neverland.md) | The lenders: our Euler cluster and Neverland |
@@ -28,7 +28,7 @@ Checked page by page against the code and the chain on 2026-11-20. Claims cite t
 
 | Repo | What it holds | Version used | Access |
 |---|---|---|---|
-| [alphagrowth/alphastructures](https://github.com/alphagrowth/alphastructures) | The vaults, the exit desk, the bot, the oracle, the keeper, the tests and the docs | branch `shmon-release-2026-11-18` at `a539a19` | private |
+| [alphagrowth/alphastructures](https://github.com/alphagrowth/alphastructures) | The vaults, the exit desk, the bot, the oracle, the keeper, the tests and the docs | branch `shmon-release-2026-11-18` at HEAD `16793c0`, plus the working tree of 2026-12-03 | private |
 | [rootdraws/ushMON](https://github.com/rootdraws/ushMON) | The unstaking shMON vault and its tests | `b3ba1bf` | private |
 | [rootdraws/shmon-exit-desk-spec](https://github.com/rootdraws/shmon-exit-desk-spec) | This spec, its evidence, and copies of our Euler deploy scripts under [`sources/ag-euler/`](sources/ag-euler/) | this repo | private |
 
@@ -46,7 +46,7 @@ cd alphastructures/contracts && FORK_MONAD=true MONAD_RPC_URL=<rpc> MONAD_FORK_B
   npx hardhat test test/NeverlandMarketAdapter/ShMonadExitPanic.fork.test.ts
 
 # a live read, for example the exit desk's version
-cast call 0x02Df7fb3b4535361EE10C391e3bDDAEe9001c770 'VERSION()(uint256)' -r https://rpc.monad.xyz
+cast call 0x02Df7fb3b4535361EE10C391e3bDDAEe9001c770 'VERSION()(uint256)' -r <rpc>
 ```
 
 The recorded outputs are in [`evidence/`](evidence/):
