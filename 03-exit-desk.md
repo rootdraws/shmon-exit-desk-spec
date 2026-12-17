@@ -89,7 +89,7 @@ the market's own pace. Both vaults share every venue.
 | Hanji book | `0xc35b1ca1a2c398a21df5783b3a5ea6a2d56f298f` | MON / USDC | The keeper fills against it when no pool can. Its trades count toward the desk's selling pace. |
 | Kuru book | `0xc9dE998e272d59a19CEA3783C8dd44f87A86405D` | MON / USDC | Its trades count toward the desk's selling pace. |
 | Stable desk pool | EulerSwap USDC/USDT0 on vaults `0x5aB0…0948` and `0xD664…963E` | USDC / USDT0 | Moves the vault's debt between USDC and USDT0. Its price comes from Curve `0x9426…91ab`. |
-| Euler WMON vault | `0xE4522663752AC47516e39aD11d3780a116850eaf` | WMON | Lends the desk WMON against its ushMON. It lends up to 93% of value and liquidates at 95%. |
+| Euler WMON vault | `0xE4522663752AC47516e39aD11d3780a116850eaf` | WMON | Lends the desk WMON against its ushMON. It lent up to 93% of value and liquidated at 95%; on 2026-12-17 its line against ushMON read 0%, see [09](09-current-state-and-next.md#read-again-2026-12-17). |
 | shMonad | `0x1B68626dCa36c7fE922fD2d55E4f631d962dE19c` | shMON | Unstakes shMON to MON in about a day, and sets shMON's rate. |
 
 ## The contract

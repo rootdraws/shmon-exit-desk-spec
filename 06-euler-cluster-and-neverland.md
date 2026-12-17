@@ -19,7 +19,7 @@ Safe.[^gov]
 | shMON (eshMON-6) | [0xD81D3E243760eD23Ac3DEf2b08d4989bA2790Dfe](https://monadscan.com/address/0xD81D3E243760eD23Ac3DEf2b08d4989bA2790Dfe) | no | 200M shMON (about $2.9M) | | |
 | USDC (eUSDC-26) | [0x5aB09A3EDbb0937Db454f54e6CF04Dd982c40948](https://monadscan.com/address/0x5aB09A3EDbb0937Db454f54e6CF04Dd982c40948) | yes | 5M / 4.5M | 8.5% at 80% use, 9.6% at 90% | shMON 79/80, WMON 79/80, USDT0 95/96 |
 | USDT0 (eUSDT0-15) | [0xD6645190976d456907c9807d08E4E4E220c96a3E](https://monadscan.com/address/0xD6645190976d456907c9807d08E4E4E220c96a3E) | yes | 5M / 4.5M | the same as USDC | shMON 79/80, USDC 95/96 |
-| WMON (eWMON-16) | [0xE4522663752AC47516e39aD11d3780a116850eaf](https://monadscan.com/address/0xE4522663752AC47516e39aD11d3780a116850eaf) | yes | 727M / 654M (about $6.5M) | 20% idle, 30% at 90% use, 50% at full use | shMON 97/98, ushMON 93/95, USDC 79/80 |
+| WMON (eWMON-16) | [0xE4522663752AC47516e39aD11d3780a116850eaf](https://monadscan.com/address/0xE4522663752AC47516e39aD11d3780a116850eaf) | yes | 727M / 654M (about $6.5M) | 20% idle, 30% at 90% use, 50% at full use | shMON 97/98, USDC 79/80; ushMON 93/95 until it was set to 0/0 for both v4 and v5, read 2026-12-17 |
 
 Dollar amounts use Chainlink's prices of 2026-12-03: shMON at about $0.0145 and MON at about $0.0089. Every vault
 keeps 10% of the interest as a fee and allows a liquidation discount of up to 15%.
@@ -33,6 +33,9 @@ keeps 10% of the interest as a fee and allows a liquidation discount of up to 15
   v4 once the signers sign. See [04-ushmon.md](04-ushmon.md) and [05-eulerswap.md](05-eulerswap.md).
 
 ## What the cluster lends today
+
+On 2026-12-17 the WMON vault held 945.9 WMON with nothing lent, and lent against neither ushMON vault, so the desks'
+public buyers were closed. The paragraph below is the 2026-12-03 state.
 
 On 2026-12-03 the WMON vault had about 0.08 WMON left to lend. The Delta One exit desk had borrowed all the rest. A fully
 lent vault charges its top rate of 50% a year. Until lenders add WMON, the exit desks' public buyers and the bot's WMON

@@ -105,6 +105,9 @@ implementation was read from its proxy on chain on 2026-11-20, and again on 2026
 | Governor and fee receiver: AlphaGrowth Euler Safe | 0x4f894Bfc9481110278C356adE1473eBe2127Fd3C |
 | Ethereum Vault Connector | [0x7a9324E8f270413fa2E458f5831226d99C7477CD](https://monadscan.com/address/0x7a9324E8f270413fa2E458f5831226d99C7477CD) |
 
+**The site's shMON swap router**, the usUSDrf repo's `ExitRouter` on Monad since 2026-12-14:
+[0x7D846A937E4b0846456Cc7A0Fd3DceF2DddBac98](https://monadscan.com/address/0x7D846A937E4b0846456Cc7A0Fd3DceF2DddBac98).
+
 **EulerSwap on Monad**, from the deploy scripts' `eulerswap-mm-monad/deployed-143.env`: factory
 [0xDD13DCECd0Da21158507385867d24ec56BF80484](https://monadscan.com/address/0xDD13DCECd0Da21158507385867d24ec56BF80484), periphery
 [0xA4cBd6e277B7a531fF8525877a17bD31Cf28619B](https://monadscan.com/address/0xA4cBd6e277B7a531fF8525877a17bD31Cf28619B), implementation

@@ -4,7 +4,9 @@ A specification of Alpha Structures' shMON vaults on Monad, and of how a leaver'
 That covers the exit desk, the unstaking shMON vault (ushMON), the digester pool, and the EulerSwap pool that buys
 shMON from anyone at shMonad's rate less 0.30%.
 
-Checked page by page against the code and the chain on 2026-12-03. Claims cite the code or a dated file in
+Checked page by page against the code and the chain on 2026-12-03, and read again on chain on 2026-12-17 at block
+131,623,346 for the structures.alphagrowth.io docs ([alphagrowth/structures-docs](https://github.com/alphagrowth/structures-docs));
+what changed is in [09-current-state-and-next.md](09-current-state-and-next.md#read-again-2026-12-17). Claims cite the code or a dated file in
 [`evidence/`](evidence/).
 
 ## Reading order

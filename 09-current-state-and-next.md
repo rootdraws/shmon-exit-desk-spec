@@ -2,6 +2,26 @@
 
 Read on chain and on the server on 2026-12-03 at about 00:30 CST, block 127,507,635.
 
+## Read again 2026-12-17
+
+Read on chain at block 131,623,346, 09:51 CST, for the structures.alphagrowth.io docs. What differs from the table below:
+
+- **No lending against ushMON.** The WMON vault's loan line is 0% against ushMON v4 `0xa753…8C5e` and 0% against v5
+  `0x0625…Db08` (`LTVBorrow` and `LTVLiquidation` both 0). So the desks' EulerSwap pools cannot borrow to pay a seller,
+  and the site's Monad swap card shows "The exit desks can't buy right now". The pools still answer `getAssets` and
+  `getReserves` at the same addresses.
+- **The Delta One desk's loan is repaid.** The WMON vault holds 945.9 WMON of cash and 0 WMON lent. The desks still hold
+  their ushMON v4 shares, 610.9 (Delta One) and 49.3 (Delta Neutral); v5 is empty.
+- **The vaults grew.** Delta One holds 8,766.8 shMON over 7,247.7 shares, 1.2096 shMON a share; Delta Neutral holds 976.6
+  shMON over 620.0 shares, 1.5752 shMON a share. Both read `getEntryStatus` Open.
+- **Nothing in the signers' list has landed.** Vault 1.12.0, controller 1.16.0, settings 1.16.0, handler 1.11.0, desk
+  1.10.0 and stable desk 1.3.0 are unchanged; the deposit cap is still 84,000,000 shMON; the performance fee reads 10% to
+  the admin Safe. The timelock reads `queueNonce` 14 and `txNonce` 0: 14 calls queued, none run.
+- **The site sells shMON through a router.** `0x7D846A937E4b0846456Cc7A0Fd3DceF2DddBac98`, the usUSDrf repo's
+  `ExitRouter` on Monad since 2026-12-14, sends a sale to whichever desk pool pays most.
+- **Prices.** Chainlink reads MON at $0.00749 and the shMON/MON rate at 1.6671; shMonad's own rate is 1.6674 and its
+  instant exit fee reads 0.8485%.
+
 ## Live today
 
 | Part | State |
